@@ -1,0 +1,10 @@
+"use client";
+import { motion } from "framer-motion";
+import { ApprovalSegments, EventCategory, Party } from "@/types";
+export const fade = { initial:{opacity:0,y:8}, animate:{opacity:1,y:0}, transition:{duration:.35} };
+export function Section({title,children,action}:{title:string;children:React.ReactNode;action?:React.ReactNode}){return <motion.section {...fade} className="card p-4"><div className="mb-3 flex items-center justify-between gap-3"><h2 className="font-cinzel text-sm font-bold uppercase tracking-[.18em] text-gold2">{title}</h2>{action}</div>{children}</motion.section>}
+export function Bar({value,color="var(--gold2)",height="h-2"}:{value:number;color?:string;height?:string}){return <div className={`${height} overflow-hidden rounded-full bg-black/30`}><motion.div initial={{width:0}} animate={{width:`${Math.max(0,Math.min(100,value))}%`}} className="h-full rounded-full" style={{background:color}} /></div>}
+export function ProgressText({label,value,color}:{label:string;value:number;color:string}){return <div><div className="mb-1 flex justify-between text-sm"><span>{label}</span><b>{Math.round(value)}%</b></div><Bar value={value} color={color}/></div>}
+export const segLabels: Record<keyof ApprovalSegments,[string,string,string]>={pop:["👥","General population","Weight 35%"],worker:["🔧","Workers & lower classes","Weight 20%"],biz:["💼","Business community","Weight 15%"],elites:["🎓","Elites & senior officials","Weight 10%"],military:["⚔️","Military & security forces","Weight 10%"],media:["📺","Media & public opinion","Weight 10%"]};
+export const catColor:Record<EventCategory,string>={crisis:"var(--red)",international:"var(--prp)",scandal:"var(--org)",political:"var(--blue)",opportunity:"var(--grn)"};
+export function ParliamentBar({parties}:{parties:Party[]}){const total=parties.reduce((a,p)=>a+p.seats,0)||1;return <div className="h-5 overflow-hidden rounded-full border border-bdr bg-black/30 flex">{parties.map(p=><div key={p.id} title={`${p.name} ${p.seats} seats`} style={{width:`${(p.seats/total)*100}%`,background:p.color}} />)}</div>}

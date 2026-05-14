@@ -1,0 +1,4 @@
+"use client";
+import { useGameStore } from "@/store/useGameStore";
+import { Section } from "./Primitives";
+export default function IndicatorsGrid(){const i=useGameStore(s=>s.indicators);const items=[['GDP growth',`${i.gdpGrowth}%`,i.gdpGrowth>=1?'text-green-400':'text-red-400'],['Unemployment',`${i.unemployment}%`,i.unemployment<8?'text-green-400':'text-red-400'],['Public security',i.security,'text-blue-300'],['International reputation',i.reputation,'text-purple-300'],['Available funds',`€${i.funds.toLocaleString()}`,'text-gold2'],['Political network',i.network,'text-green-300']];return <Section title="Macroeconomic Indicators"><div className="grid grid-cols-2 gap-3">{items.map(x=><div key={x[0] as string} className="rounded-xl bg-s1 p-3"><p className="text-xs text-muted">{x[0]}</p><b className={x[2] as string}>{x[1]}</b></div>)}</div></Section>}
