@@ -1,0 +1,5 @@
+"use client";
+import { useGameStore } from "@/store/useGameStore";
+import { Bar, ParliamentBar, Section } from "./Primitives";
+export default function PollsPanel(){const {polls,selectedParty}=useGameStore();const sorted=[...polls].sort((a,b)=>b.polling-a.polling).slice(0,5);const mine=selectedParty?.id;return <Section title="Live Polls"><div className="space-y-3">{sorted.map(p=><div key={p.id}><div className="flex justify-between text-sm"><span>{p.id===mine?'⭐ ':''}{p.name}</span><b>{p.polling}%</b></div><Bar value={p.polling*1.7} color={p.color}/></div>)}<div className="text-xs text-muted">Majority needed: 50% + 1</div></div></Section>}
+export function ParliamentPanel(){const {selectedCountry,polls,selectedParty}=useGameStore();const parties=polls.length?polls:selectedCountry?.parties??[];const own=parties.find(p=>p.id===selectedParty?.id)?.seats??0;const total=selectedCountry?.totalSeats??1;return <Section title="Parliament composition"><ParliamentBar parties={parties}/><p className="mt-2 text-sm">Your coalition: <b className="text-gold2">{Math.round((own/total)*100)}%</b> · {own>total/2?'Majority secured':'No majority yet'}</p></Section>}

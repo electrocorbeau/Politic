@@ -1,0 +1,6 @@
+"use client";
+import { useGameStore } from "@/store/useGameStore";
+import { GameMode } from "@/types";
+import { Hero } from "./CountrySelect";
+const modes:[GameMode,string,string][]=[['municipal','🏘️ Municipal elections','Easy'],['regional','🗺️ Regional elections','Normal'],['legislative','🏛️ Legislative elections','Normal'],['presidential','🎖️ Presidential election','Hard'],['coup','⚔️ Coup d’état','Extreme'],['revolution','🔥 Popular revolution','Extreme']];
+export default function ModeSelect(){const {selectMode,setScreen}=useGameStore();return <main className="mx-auto max-w-5xl p-6"><Hero title="Choose game mode" subtitle="Difficulty changes crisis frequency, approval decay and the importance of security."/><div className="grid gap-4 md:grid-cols-3">{modes.map(m=><button key={m[0]} onClick={()=>selectMode(m[0])} className="card p-5 text-left hover:border-gold"><h2 className="font-cinzel text-xl font-bold">{m[1]}</h2><span className={`mt-3 inline-block rounded-full px-3 py-1 text-xs ${m[2]==='Extreme'?'bg-red-500/20 text-red-300':m[2]==='Hard'?'bg-orange-500/20 text-orange-300':m[2]==='Easy'?'bg-green-500/20 text-green-300':'bg-blue-500/20 text-blue-300'}`}>{m[2]}</span></button>)}</div><button className="btn mt-6" onClick={()=>setScreen('character')}>← Character</button></main>}

@@ -1,0 +1,4 @@
+"use client";
+import { useGameStore, globalApproval } from "@/store/useGameStore";
+import { Bar, Section, segLabels } from "./Primitives";
+export default function ApprovalBreakdown(){const a=useGameStore(s=>s.approval);return <Section title="Detailed Approval Breakdown"><div className="space-y-3">{(Object.keys(a) as (keyof typeof a)[]).map(k=><div key={k} className="rounded-xl bg-s1 p-3"><div className="flex justify-between"><div><b>{segLabels[k][0]} {segLabels[k][1]}</b><p className="text-xs text-muted">{segLabels[k][2]}</p></div><b>{a[k]}%</b></div><Bar value={a[k]} color={a[k]>55?"var(--grn)":a[k]>40?"var(--gold2)":"var(--red)"}/></div>)}<div className="rounded-xl border border-gold/40 bg-gold/10 p-3 text-center font-cinzel text-xl">Global approval: <span className="text-gold2">{globalApproval(a)}%</span></div></div></Section>}
